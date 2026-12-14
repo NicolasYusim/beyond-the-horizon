@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030509">
+  <meta name="description" content="Orbit a Schwarzschild black hole and explore the light from a rotating accretion disc in real time.">
+  <meta property="og:title" content="Beyond the Horizon">
+  <meta property="og:description" content="A study in light and gravity. An interactive black hole rendered in WebGL 2.">
+  <meta property="og:image" content="./preview.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <title>Beyond the Horizon · A study in light and gravity</title>
+</head>
+<body>
+  <main>
+    <canvas id="sky" tabindex="0" role="img" aria-label="Black hole and accretion disc. Use arrow keys to orbit, plus or minus to zoom and Space to pause."></canvas>
+    <div id="ui">
+      <header>
+        <div class="identity">
+          <img src="./mark.svg" width="55" height="55" alt="">
+          <div><h1>Beyond the Horizon</h1><p>A study in light and gravity.</p></div>
+        </div>
+        <div class="tools">
+          <button data-panel="about" aria-label="About" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+            <span>About</span>
+          </button>
+          <i></i>
+          <button data-panel="settings" aria-label="Settings" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </header>
+      <p id="diagnostic" hidden>Diagnostic view · Lensing off</p>
+      <p id="hint">
+        <svg viewBox="0 0 20 24"><rect x="3.5" y="1.8" width="13" height="20" rx="6.5"/><path d="M10 7v3"/></svg>
+        <span>Drag to orbit <b>·</b> Scroll to explore</span>
+        <span>Drag to orbit <b>·</b> Pinch to explore</span>
+      </p>
+      <footer>
+        <nav aria-label="Camera views">
+          <button aria-pressed="true">
+            <svg viewBox="0 0 34 30"><g transform="rotate(-19 17 15)"><circle cx="17" cy="15" r="9.5"/><path d="M8 12C-16 18 50 18 26 12"/><path d="M11 13a6 6 0 0 1 12 0"/></g></svg>
+            First Light
+          </button>
+          <button aria-pressed="false">
+            <svg viewBox="0 0 34 30"><path d="M2 15h30M6 15a11 11 0 0 0 22 0M6 15a11 11 0 0 1 22 0M10 15a7 7 0 0 1 14 0"/></svg>
+            The Arc
+          </button>
+          <button aria-pressed="false">
+            <svg viewBox="0 0 34 30"><g transform="rotate(-22 17 15)"><ellipse cx="17" cy="15" rx="14.5" ry="10"/><ellipse cx="17" cy="15" rx="10" ry="7"/><circle cx="17" cy="15" r="3"/></g></svg>
+            Above the Plane
+          </button>
+        </nav>
+        <div class="actions">
+          <button id="tour"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg><span>Cinematic Tour</span></button>
+          <i></i>
+          <button id="pause" title="Pause (Space)" aria-label="Pause animation">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg>
+          </button>
+          <button id="reset" title="Reset (R)" aria-label="Reset view and settings">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.4 7M4 4v6h6"/></svg>
+          </button>
+          <button data-panel="capture" title="Save image" aria-label="Save image" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button id="hide" title="Hide interface (H)" aria-label="Hide interface">
+            <svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <button id="restore" hidden aria-label="Show interface (H)" title="Show interface (H)">
+      <svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg> H
+    </button>
+    <div id="message" role="status"></div>
+    <section id="fallback" hidden>
+      <h2>Beyond the Horizon</h2>
+      <p id="reason"></p><p>You are viewing a still image.</p>
+      <button id="retry">Reload scene</button>
+    </section>
+    <noscript>Enable JavaScript for the interactive scene. This is a still image.</noscript>
+  </main>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="heading"><h2 id="settings-title">Settings</h2><button class="close" aria-label="Close settings"></button></div>
+    <div class="basic">
+      <label for="exposure">Exposure <output id="ev" for="exposure"></output></label>
+      <input id="exposure" type="range" min="-1.5" max="1.5" value="0" step="0.1">
+      <label for="speed">Animation speed <output id="rate" for="speed"></output></label>
+      <input id="speed" type="range" min="0.1" max="2" value="1" step="0.1">
+      <label class="line">Bloom <input id="bloom" type="checkbox" role="switch" checked></label>
+      <label class="line" for="quality">Quality
+        <select id="quality"><option>Auto</option><option>Low</option><option>Medium</option><option>High</option></select>
+      </label>
+    </div>
+    <details>
+      <summary>Advanced</summary>
+      <label class="line">Lensing <input id="lensing" type="checkbox" role="switch" checked></label>
+      <p>Switch off for a diagnostic comparison with straight light paths.</p>
+      <p class="stats" id="stats"></p>
+    </details>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="heading"><h2 id="about-title">About the scene</h2><button class="close" aria-label="Close about"></button></div>
+    <p>Follow the bright curve above the shadow. You are seeing the far side of a thin disc, its light bent towards you by gravity. The lower arc reveals the underside.</p>
+    <p>Light paths follow a numerical model of a non-rotating Schwarzschild black hole. The shadow extends beyond the apparent scale of the event horizon. The finest ring, the gas and its colours are approximations.</p>
+    <p>Pause to explore a single instant. Focus the scene to use the arrow keys.</p>
+    <dl>
+      <div><dt>Orbit</dt><dd>Drag or arrow keys</dd></div>
+      <div><dt>Zoom</dt><dd>Scroll, pinch or + / −</dd></div>
+      <div><dt>Pause or play</dt><dd>Space</dd></div>
+      <div><dt>Hide or show controls</dt><dd>H</dd></div>
+      <div><dt>Reset</dt><dd>R</dd></div>
+    </dl>
+  </dialog>
+  <dialog id="capture" aria-labelledby="capture-title">
+    <div class="heading"><h2 id="capture-title">Save image</h2><button class="close" aria-label="Close save image"></button></div>
+    <p>Save the current view as a PNG with all lighting effects and no controls.</p>
+    <button class="save" id="normal">Current resolution <span></span></button>
+    <button class="save" id="large">High resolution <span></span></button>
+  </dialog>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
