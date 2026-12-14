@@ -27,7 +27,7 @@ u″(φ) = 1.5 u² − u
 
 The **shadow** is a region of the view deprived of background light by capture. The **event horizon** is a physical boundary in space-time. A foreground emitter can still put light in front of the shadow. The large upper and lower arcs come from different views of the same disc. A narrow, filtered emission band just outside the critical impact parameter represents higher-order images that the two-crossing calculation cannot resolve. Its brightness and width are illustrative. It also respects foreground opacity.
 
-With **Lensing** off, straight lines use the same camera, disc, animation and sky. A unit-radius opaque sphere blocks the background. This diagnostic view removes the higher-order band and all bending.
+With **Lensing** off, straight lines use the same camera, disc, animation and sky. A unit-radius opaque sphere blocks the background. This diagnostic view removes the higher-order band and all bending. Open `?at=5&lensing=0` for a paused comparison with `?at=5`. Reset restores lensing.
 
 ## Gas and stars
 

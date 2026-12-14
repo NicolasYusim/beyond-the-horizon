@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 58" width="324" height="58" role="img" aria-labelledby="label">
+  <title id="label">Launch the Observatory</title>
+  <defs>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2=".75">
+      <stop stop-color="#f1b47a"/>
+      <stop offset=".45" stop-color="#ffe1b9"/>
+      <stop offset="1" stop-color="#eda366"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="322.5" height="56.5" rx="28" fill="url(#copper)" stroke="#a56036" stroke-width="1.5"/>
+  <g fill="none" stroke="#2b170e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+    <g transform="translate(36 29) rotate(-24)">
+      <path d="M-11 0a11 11 0 1 1 22 0M-10 5a11 11 0 0 0 20 0M-7 0a7 7 0 1 1 14 0M-9-2C-39 3 39 3 9-2"/>
+    </g>
+    <path d="M280 35l13-13m-12 0h12v12" stroke-width="2"/>
+  </g>
+  <text x="164" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#25150e">Launch the Observatory</text>
+</svg>

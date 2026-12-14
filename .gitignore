@@ -49,3 +49,15 @@ docs/*
 media/*
 !media/hero.png
 !media/mobile.png
+!media/readme/
+media/readme/*
+!media/readme/above-the-plane.webp
+!media/readme/first-light.webp
+!media/readme/launch.svg
+!media/readme/lensing-off.webp
+!media/readme/lensing-on.webp
+!media/readme/orbit.webp
+!media/readme/path.svg
+!media/readme/poster.webp
+!media/readme/stack.svg
+!media/readme/the-arc.webp

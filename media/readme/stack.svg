@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 32" width="516" height="32" role="img" aria-labelledby="tools">
+  <title id="tools">WebGL 2, Three.js, GLSL, TypeScript and Vite</title>
+  <g fill="#10151c" stroke="#3d424b">
+    <rect x=".5" y=".5" width="108" height="31" rx="7"/>
+    <rect x="116.5" y=".5" width="103" height="31" rx="7"/>
+    <rect x="227.5" y=".5" width="84" height="31" rx="7"/>
+    <rect x="319.5" y=".5" width="119" height="31" rx="7"/>
+    <rect x="446.5" y=".5" width="69" height="31" rx="7"/>
+  </g>
+  <g fill="none" stroke="#f5bc88" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="21" cy="16" r="7"/><ellipse cx="21" cy="16" rx="10" ry="2.5" transform="rotate(-28 21 16)"/>
+    <path d="M136 8l7 4v8l-7 4-7-4v-8zm0 16v-8l7-4m-7 4-7-4"/>
+    <path d="M244 11l-5 5 5 5m6-10 5 5-5 5m-2-12-2 14"/>
+    <path d="M333 10h12m-6 0v12m-4 0h8"/>
+    <path d="M466 8l-8 9h5l-1 7 8-10h-5z"/>
+  </g>
+  <g fill="#ece7df" font-family="system-ui, sans-serif" font-weight="500" font-size="13.5">
+    <text x="38" y="21">WebGL 2</text><text x="153" y="21">Three.js</text>
+    <text x="263" y="21">GLSL</text><text x="354" y="21">TypeScript</text><text x="477" y="21">Vite</text>
+  </g>
+</svg>

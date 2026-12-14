@@ -206,6 +206,7 @@ function start() {
     { signal },
   )
   graphics = makeRenderer(canvas)
+  if (query.get('lensing') === '0') state.lensing = false
   if (query.get('capture') === '1') byId('ui').hidden = true
   if (query.get('tour') === '1' && !reduced.matches) tour()
   if (query.has('at')) {
